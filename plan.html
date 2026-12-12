@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050a08">
+<title>خطة · خطط MOZA</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#050a08;--surface:#0b1310;--surface2:#101a16;--line:rgba(255,255,255,.09);--ink:#eaf6f0;--muted:#8ba69a;--brand:#1ec98a;--brand2:#3ee7a2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,'Segoe UI',Tahoma,sans-serif;line-height:1.7;padding:0 0 40px}
+.wrap{max-width:760px;margin:0 auto;padding:18px 14px 0}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.brand i{width:38px;height:38px;border-radius:12px;background:rgba(30,201,138,.14);border:1px solid var(--line);display:grid;place-items:center;font-style:normal;font-weight:800;color:var(--brand2);font-size:12px}
+h1{margin:0;font-size:19px}
+p.s{margin:2px 0 0;color:var(--muted);font-size:12.5px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.lbl{display:block;color:var(--muted);font-size:12.5px;margin:0 0 8px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1;min-width:70px;background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 8px;font:inherit;font-size:13px}
+.seg button.on{background:rgba(30,201,138,.18);border-color:rgba(30,201,138,.6);color:var(--brand2);font-weight:700}
+.row{display:flex;gap:10px;align-items:center;margin-top:12px}
+.row input[type=time]{flex:1;background:var(--surface2);border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:10px;font:inherit}
+.btn{background:var(--brand);color:#04160e;border:0;border-radius:12px;padding:10px 16px;font:inherit;font-weight:700}
+.btn.ghost{background:transparent;color:var(--brand2);border:1px solid rgba(30,201,138,.5)}
+.bar{height:10px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2));width:0}
+.map{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:8px}
+.map b{display:block;height:16px;border-radius:5px;background:rgba(255,255,255,.07);font-size:9px;text-align:center;line-height:16px;color:transparent}
+.map b.part{background:rgba(30,201,138,.35)}
+.map b.full{background:var(--brand)}
+.map b.today{outline:1.5px solid var(--brand2)}
+.day{margin-bottom:10px}
+.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.dh b{font-size:15px}
+.dh span{color:var(--muted);font-size:12px}
+.subj{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.subj:first-of-type{border-top:0}
+.sn{font-weight:700;font-size:14px}
+.su{color:var(--muted);font-size:12px}
+.parts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.parts button{background:var(--surface2);border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:6px 9px;font:inherit;font-size:11.5px}
+.parts button.done{background:rgba(30,201,138,.2);border-color:rgba(30,201,138,.6);color:var(--brand2)}
+.note{color:var(--muted);font-size:11.5px;margin-top:10px}
+#alarm{position:fixed;left:12px;right:12px;bottom:16px;z-index:99;background:#0b1310;border:1px solid rgba(30,201,138,.55);border-radius:16px;padding:13px 15px;display:none;align-items:center;gap:12px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#alarm.show{display:flex}
+#alarm b{display:block;font-size:14.5px}
+#alarm span{font-size:12.5px;color:var(--muted)}
+a.back{color:var(--brand2);text-decoration:none;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><i>MOZA</i><div><h1 id="pname">خطة</h1><p class="s" id="psub"></p>
+    <p id="flag" style="display:none;margin:8px 0 0;font-size:12.5px;border-radius:12px;padding:8px 10px;line-height:1.6"></p></div></div>
+  <a class="back" href="index.html" id="backLink" style="display:none">← كل الخطط</a>
+
+  <div class="card">
+    <span class="lbl">كام ساعة مذاكرة في اليوم؟</span>
+    <div class="seg" id="hours">
+      <button data-h="3">3 ساعات</button>
+      <button data-h="4">4 ساعات</button>
+      <button data-h="5">5 ساعات</button>
+      <button data-h="6">6 ساعات</button>
+    </div>
+    <div class="row">
+      <input type="time" id="start" value="17:00" aria-label="وقت بداية المذاكرة">
+      <button class="btn ghost" id="bellBtn">الجرس: مقفول</button>
+    </div>
+    <div class="note" id="bellNote">الجرس بيرن قبل المعاد بربع ساعة (15 دقيقة) وانت فاتحة الصفحة أو التطبيق.</div>
+  </div>
+
+  <div class="card">
+    <div class="dh"><b>تقدمك</b><span id="pcount">0 / 0</span></div>
+    <div class="bar"><i id="pbar"></i></div>
+    <div class="map" id="pmap"></div>
+  </div>
+
+  <div id="days"></div>
+  <div class="note" id="src"></div>
+</div>
+
+<div id="alarm" role="alert">
+  <div style="flex:1"><b id="alarmT">⏰ المذاكرة بعد ربع ساعة</b><span id="alarmB"></span></div>
+  <button class="btn" id="alarmX">تم</button>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
